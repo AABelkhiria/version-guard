@@ -8,7 +8,7 @@
     "url": "git+https://github.com/AABelkhiria/version-guard.git"
   },
   "scripts": {
-    "build": "ncc build src/index.ts -o dist",
+    "build": "ncc build src/index.ts -o dist --minify --no-source-map-register",
     "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
     "lint": "tsc --noEmit",
     "prepare": "husky"
