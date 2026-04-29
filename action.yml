@@ -1,6 +1,6 @@
 name: 'Version Guard'
 description: 'Ensures the project version has been incremented in Pull Requests'
-author: 'ash'
+author: 'AABelkhiria'
 
 inputs:
   version_file:

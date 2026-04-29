@@ -53,11 +53,13 @@ jobs:
 ## Development
 
 This project uses [Husky](https://typicode.github.io/husky/) to manage git hooks. A pre-commit hook is configured to:
+
 1.  **Format code**: Runs Prettier to ensure consistent code style.
 2.  **Build**: Automatically compiles and minifies the source into the `dist/` folder.
 3.  **Stage**: Ensures the latest build is always included in your commit.
 
 To set up the development environment, simply run:
+
 ```bash
 npm install
 ```
@@ -65,6 +67,14 @@ npm install
 ## Contributing
 
 Contributions are welcome! Please see the [CONTRIBUTING](CONTRIBUTING.md) file for guidelines.
+
+## Support
+
+If you encounter any issues or have questions, please [open an issue](https://github.com/AABelkhiria/version-guard/issues) on GitHub.
+
+## Privacy Statement
+
+`version-guard` processes your project's version files locally within the GitHub Actions runner. It does not collect, store, or transmit any user data, personal information, or code to external servers.
 
 ## License
 
