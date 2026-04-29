@@ -50,6 +50,18 @@ jobs:
 - **TOML**: `pyproject.toml` (extracts `[project].version`) or `Cargo.toml` (extracts `[package].version`)
 - **Text**: `VERSION` or any other file (extracts the first line)
 
+## Development
+
+This project uses [Husky](https://typicode.github.io/husky/) to manage git hooks. A pre-commit hook is configured to:
+1.  **Format code**: Runs Prettier to ensure consistent code style.
+2.  **Build**: Automatically compiles and minifies the source into the `dist/` folder.
+3.  **Stage**: Ensures the latest build is always included in your commit.
+
+To set up the development environment, simply run:
+```bash
+npm install
+```
+
 ## Contributing
 
 Contributions are welcome! Please see the [CONTRIBUTING](CONTRIBUTING.md) file for guidelines.
