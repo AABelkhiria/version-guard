@@ -50,6 +50,10 @@ jobs:
 - **TOML**: `pyproject.toml` (extracts `[project].version`) or `Cargo.toml` (extracts `[package].version`)
 - **Text**: `VERSION` or any other file (extracts the first line)
 
+## Contributing
+
+Contributions are welcome! Please see the [CONTRIBUTING.md](CONTRIBUTING.md) file for guidelines.
+
 ## License
 
-ISC
+MIT License - see [LICENSE](LICENSE) file
