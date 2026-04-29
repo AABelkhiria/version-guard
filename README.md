@@ -31,7 +31,7 @@ jobs:
           fetch-depth: 0 # Important for fetching base branch content
 
       - name: Version Guard
-        uses: ./ # Path to this action (or your-user/version-guard@main)
+        uses: AABelkhiria/version-guard@main
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           # version_file: 'custom/path/to/version.json' # Optional
