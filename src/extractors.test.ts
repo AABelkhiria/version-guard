@@ -9,7 +9,9 @@ describe('JsonExtractor', () => {
 
   it('throws error if version is missing', () => {
     const content = JSON.stringify({ name: 'test' });
-    expect(() => extractor.extract(content)).toThrow('Version field not found in JSON');
+    expect(() => extractor.extract(content)).toThrow(
+      'Version field not found in JSON'
+    );
   });
 });
 
@@ -27,7 +29,9 @@ describe('TomlExtractor', () => {
 
   it('throws error if version is missing', () => {
     const content = '[other]\nversion = "1.0.0"';
-    expect(() => extractor.extract(content)).toThrow('Version field not found in TOML');
+    expect(() => extractor.extract(content)).toThrow(
+      'Version field not found in TOML'
+    );
   });
 });
 

@@ -39,10 +39,10 @@ jobs:
 
 ## Inputs
 
-| Input | Description | Default |
-|-------|-------------|---------|
-| `version_file` | Path to the version file. Auto-detects `package.json`, `pyproject.toml`, `Cargo.toml`, or `VERSION` if not provided. | (auto) |
-| `github_token` | GitHub token for API access. | `${{ github.token }}` |
+| Input          | Description                                                                                                          | Default               |
+| -------------- | -------------------------------------------------------------------------------------------------------------------- | --------------------- |
+| `version_file` | Path to the version file. Auto-detects `package.json`, `pyproject.toml`, `Cargo.toml`, or `VERSION` if not provided. | (auto)                |
+| `github_token` | GitHub token for API access.                                                                                         | `${{ github.token }}` |
 
 ## Supported Formats
 

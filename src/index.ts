@@ -9,12 +9,17 @@ async function run(): Promise<void> {
   try {
     const token = core.getInput('github_token', { required: true });
     const octokit = github.getOctokit(token);
-    
+
     let versionFilePath = core.getInput('version_file');
-    
+
     // Auto-detection logic
     if (!versionFilePath) {
-      const candidates = ['package.json', 'pyproject.toml', 'Cargo.toml', 'VERSION'];
+      const candidates = [
+        'package.json',
+        'pyproject.toml',
+        'Cargo.toml',
+        'VERSION',
+      ];
       for (const candidate of candidates) {
         if (fs.existsSync(candidate)) {
           versionFilePath = candidate;
@@ -29,7 +34,9 @@ async function run(): Promise<void> {
     }
 
     const { base, head } = getBaseAndHeadRefs();
-    core.info(`Comparing version in ${versionFilePath} between ${base} and ${head}`);
+    core.info(
+      `Comparing version in ${versionFilePath} between ${base} and ${head}`
+    );
 
     const baseContent = await getFileContent(octokit, versionFilePath, base);
     const headContent = await getFileContent(octokit, versionFilePath, head);
@@ -46,9 +53,10 @@ async function run(): Promise<void> {
     } else if (semver.eq(headVersion, baseVersion)) {
       core.setFailed(`❌ Version ${headVersion} has not been incremented.`);
     } else {
-      core.setFailed(`❌ Version has been downgraded from ${baseVersion} to ${headVersion}.`);
+      core.setFailed(
+        `❌ Version has been downgraded from ${baseVersion} to ${headVersion}.`
+      );
     }
-
   } catch (error) {
     if (error instanceof Error) {
       core.setFailed(error.message);

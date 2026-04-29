@@ -20,7 +20,9 @@ export class TomlExtractor implements VersionExtractor {
     // Support [project].version (pyproject.toml) and [package].version (Cargo.toml)
     const version = data.project?.version || data.package?.version;
     if (!version) {
-      throw new Error('Version field not found in TOML (checked [project] and [package] sections)');
+      throw new Error(
+        'Version field not found in TOML (checked [project] and [package] sections)'
+      );
     }
     return version;
   }
