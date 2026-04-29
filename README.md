@@ -52,7 +52,7 @@ jobs:
 
 ## Contributing
 
-Contributions are welcome! Please see the [CONTRIBUTING.md](CONTRIBUTING.md) file for guidelines.
+Contributions are welcome! Please see the [CONTRIBUTING](CONTRIBUTING.md) file for guidelines.
 
 ## License
 

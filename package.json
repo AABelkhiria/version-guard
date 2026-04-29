@@ -1,8 +1,12 @@
 {
   "name": "version-guard",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "A GitHub Action that ensures the project version has been incremented in Pull Requests, supporting package.json, pyproject.toml, Cargo.toml, and VERSION files.",
+  "main": "dist/index.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AABelkhiria/version-guard.git"
+  },
   "scripts": {
     "build": "ncc build src/index.ts -o dist",
     "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
