@@ -1,0 +1,55 @@
+# version-guard
+
+A GitHub Action to ensure that the project version has been incremented in Pull Requests.
+
+## Features
+
+- **Multi-format Support**: Works with `package.json`, `pyproject.toml`, `Cargo.toml`, and plain text `VERSION` files.
+- **Auto-detection**: Automatically finds your version file if it's in a standard location.
+- **Semver Validation**: Uses the `semver` library to ensure the new version is strictly greater than the old version.
+- **Fail Early**: Prevents merging PRs that forget to bump the version.
+
+## Usage
+
+Add this to your `.github/workflows/check-version.yml`:
+
+```yaml
+name: Check Version Increment
+
+on:
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  check-version:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # Important for fetching base branch content
+
+      - name: Version Guard
+        uses: ./ # Path to this action (or your-user/version-guard@main)
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          # version_file: 'custom/path/to/version.json' # Optional
+```
+
+## Inputs
+
+| Input | Description | Default |
+|-------|-------------|---------|
+| `version_file` | Path to the version file. Auto-detects `package.json`, `pyproject.toml`, `Cargo.toml`, or `VERSION` if not provided. | (auto) |
+| `github_token` | GitHub token for API access. | `${{ github.token }}` |
+
+## Supported Formats
+
+- **JSON**: `package.json` (extracts `.version`)
+- **TOML**: `pyproject.toml` (extracts `[project].version`) or `Cargo.toml` (extracts `[package].version`)
+- **Text**: `VERSION` or any other file (extracts the first line)
+
+## License
+
+ISC

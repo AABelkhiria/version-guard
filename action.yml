@@ -1,0 +1,20 @@
+name: 'Version Guard'
+description: 'Ensures the project version has been incremented in Pull Requests'
+author: 'ash'
+
+inputs:
+  version_file:
+    description: 'Path to the version file (e.g., package.json). Auto-detects if not provided.'
+    required: false
+  github_token:
+    description: 'GitHub token for API access'
+    required: false
+    default: ${{ github.token }}
+
+runs:
+  using: 'node20'
+  main: 'dist/index.js'
+
+branding:
+  icon: 'shield'
+  color: 'green'
